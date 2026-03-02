@@ -1,0 +1,17 @@
+.body {
+    & input {
+        background-color: lightcoral;
+        border: 1px solid red;
+    }
+
+    & button {
+        border-radius: 1rem;
+        border-color: gold;
+        background-color: green;
+    }
+
+    & h3 {
+        font-size: 10rem;
+        color: black;
+    }
+}
