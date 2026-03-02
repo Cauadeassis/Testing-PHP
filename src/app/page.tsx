@@ -11,7 +11,7 @@ export default function Home() {
     async function somar(e: React.FormEvent) {
         e.preventDefault();
 
-        const response = await fetch("https://improved-trout-jj9jq597qrxr35rxg-8000.app.github.dev/backend/some.php", {
+        const response = await fetch("https://improved-trout-jj9jq597qrxr35rxg-8000.app.github.dev/src/backend/some.php", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
