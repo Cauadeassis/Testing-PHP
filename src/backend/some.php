@@ -11,7 +11,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $numero1 = floatval($data["firstValue"]);
     $numero2 = floatval($data["secondValue"]);
-    echo json_encode([
-        "result" => $numero1 + $numero2
-    ]);
+$operation = $data["operation"];
+
+$result = match($operation) {
+    "addition"       => $numero1 + $numero2,
+    "subtraction"    => $numero1 - $numero2,
+    "multiplication" => $numero1 * $numero2,
+    "division"       => $numero2 != 0 ? $numero1 / $numero2 : null,
+    default          => null
+};
+function somar($a, $b) {
+    return $a + $b;
+}
+function saudacao($nome = "visitante") {
+    return "Olá, $nome!";
+}
+echo json_encode(["result" => $result]);
 }

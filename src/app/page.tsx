@@ -1,17 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./styles.module.css"
+import styles from "./styles.module.css";
 
 export default function Home() {
+    type Operation = "addition" | "multiplication" | "subtraction" | "division";
     const [firstValue, setFirstValue] = useState("");
     const [secondValue, setSecondValue] = useState("");
     const [result, setResult] = useState<number | null>(null);
+    const [operation, setOperation] = useState<Operation | null>(null);
 
-    async function somar(e: React.FormEvent) {
+    const operations: { label: string; value: Operation }[] = [
+        { label: "Adição (+)", value: "addition" },
+        { label: "Subtração (−)", value: "subtraction" },
+        { label: "Multiplicação (×)", value: "multiplication" },
+        { label: "Divisão (÷)", value: "division" },
+    ];
+
+    async function calcular(e: React.FormEvent) {
         e.preventDefault();
 
-        const response = await fetch("https://improved-trout-jj9jq597qrxr35rxg-8000.app.github.dev/src/backend/some.php", {
+        const response = await fetch("https://legendary-trout-jj6xx4jq5jjrh5w96-8000.app.github.dev/src/backend/some.php", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -19,6 +28,7 @@ export default function Home() {
             body: JSON.stringify({
                 firstValue,
                 secondValue,
+                operation,
             }),
         });
 
@@ -28,14 +38,32 @@ export default function Home() {
 
     return (
         <div className={styles.body}>
-            <h2>Somar Dois Números</h2>
+            <h2>Calculadora</h2>
 
-            <form onSubmit={somar}>
+            <form onSubmit={calcular}>
+                <div>
+                    {operations.map((op) => (
+                        <label key={op.value}>
+                            <input
+                                type="checkbox"
+                                checked={operation === op.value}
+                                onChange={() =>
+                                    setOperation(
+                                        operation === op.value ? null : op.value
+                                    )
+                                }
+                            />
+                            {op.label}
+                        </label>
+                    ))}
+                </div>
+
                 <input
                     type="number"
                     step="any"
                     value={firstValue}
                     onChange={(event) => setFirstValue(event.target.value)}
+                    placeholder="Primeiro valor"
                     required
                 />
 
@@ -44,13 +72,17 @@ export default function Home() {
                     step="any"
                     value={secondValue}
                     onChange={(event) => setSecondValue(event.target.value)}
+                    placeholder="Segundo valor"
                     required
                 />
-                <button type="submit">Somar</button>
+
+                <button type="submit" disabled={!operation}>
+                    Calcular
+                </button>
             </form>
 
             {result !== null && (
-                <h3>result: {result}</h3>
+                <h3>Resultado: {result}</h3>
             )}
         </div>
     );
